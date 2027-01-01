@@ -6,21 +6,18 @@ import { useAuth } from "@/lib/auth-context";
 import { categoryLabels } from "@/lib/products";
 import { BookmarkIcon, SearchIcon, UserIcon } from "@/components/icons";
 
-const loggedInLinks = [
+const links = [
   { href: "/feed", label: "Feed" },
   { href: "/feed?category=streetwear", label: categoryLabels.streetwear },
   { href: "/feed?category=duefte", label: categoryLabels.duefte },
   { href: "/blog", label: "Journal" },
 ];
 
-const loggedOutLinks = [{ href: "/blog", label: "Journal" }];
-
 export default function Nav() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const category = searchParams?.get("category") ?? null;
   const { user } = useAuth();
-  const links = user ? loggedInLinks : loggedOutLinks;
 
   const isActive = (href: string) => {
     const [path, query] = href.split("?");
@@ -36,22 +33,18 @@ export default function Nav() {
           2ndLook
         </Link>
 
-        {user ? (
-          <form action="/feed" role="search" className="min-w-0 flex-1 md:max-w-[560px]">
-            <label className="flex h-10 items-center gap-2.5 rounded-sm border border-foreground bg-bg px-3">
-              <SearchIcon />
-              <span className="sr-only">Suche</span>
-              <input
-                type="search"
-                name="q"
-                placeholder="Marke oder Produkt suchen"
-                className="min-w-0 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted focus:outline-none"
-              />
-            </label>
-          </form>
-        ) : (
-          <div className="flex-1" />
-        )}
+        <form action="/feed" role="search" className="min-w-0 flex-1 md:max-w-[560px]">
+          <label className="flex h-10 items-center gap-2.5 rounded-sm border border-foreground bg-bg px-3">
+            <SearchIcon />
+            <span className="sr-only">Suche</span>
+            <input
+              type="search"
+              name="q"
+              placeholder="Marke oder Produkt suchen"
+              className="min-w-0 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted focus:outline-none"
+            />
+          </label>
+        </form>
 
         <div className="flex items-center gap-1 md:gap-3">
           <Link

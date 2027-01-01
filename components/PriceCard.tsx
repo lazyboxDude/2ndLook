@@ -35,7 +35,7 @@ export default function PriceCard({ product }: { product: Product }) {
       </Link>
 
       <div className="flex items-center justify-between">
-        <span className="flex items-baseline gap-2 font-mono">
+        <span className="flex flex-wrap items-baseline gap-x-2 whitespace-nowrap font-mono">
           <span className="text-[15px] font-semibold text-foreground">{formatChf(product.price)}</span>
           {product.wasPrice && (
             <span className="text-xs text-muted line-through">{formatChf(product.wasPrice)}</span>
@@ -53,7 +53,9 @@ export default function PriceCard({ product }: { product: Product }) {
       </div>
 
       <Link href={`/produkt/${product.slug}`} className="-mt-3 flex flex-col gap-1.5">
-        <span className="text-sm font-semibold text-foreground">{product.name}</span>
+        <span className="text-sm text-foreground">
+          <span className="font-semibold">{product.brand}</span> {product.name}
+        </span>
         {product.retailer && (
           <span className="flex items-center gap-1.5 font-mono text-xs text-muted">
             <LinkIcon />
@@ -61,7 +63,7 @@ export default function PriceCard({ product }: { product: Product }) {
           </span>
         )}
         {product.status === "bald" && <StatusTag status={product.status} />}
-        <DdpNote />
+        <DdpNote incoterm={product.incoterm} />
       </Link>
     </div>
   );

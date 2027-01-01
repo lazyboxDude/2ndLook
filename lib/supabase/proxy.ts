@@ -36,10 +36,12 @@ export async function updateSession(request: NextRequest) {
   // being randomly logged out.
   const { data } = await supabase.auth.getClaims();
 
-  // Everything is gated behind login except the landing page, the Journal
-  // (blog), auth flows and the legal pages. Only these route prefixes are
-  // reachable without a session.
+  // Catalog, watchlist (stored locally without an account), Journal, auth flows
+  // and legal pages are public. Everything else needs a session.
   const publicPrefixes = [
+    "/feed",
+    "/produkt",
+    "/watchlist",
     "/blog",
     "/login",
     "/registrierung",

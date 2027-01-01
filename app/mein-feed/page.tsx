@@ -1,7 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
-import { products } from "@/lib/products";
-import PriceCard from "@/components/PriceCard";
+import BrandDeals from "@/components/BrandDeals";
 import FollowButton from "@/components/FollowButton";
 
 export default async function MeinFeedPage() {
@@ -26,9 +25,6 @@ export default async function MeinFeedPage() {
   const followedIds = new Set((follows ?? []).map((f) => f.brand_id));
   const followedBrands = (brands ?? []).filter((b) => followedIds.has(b.id));
   const discoverBrands = (brands ?? []).filter((b) => !followedIds.has(b.id));
-
-  const followedSlugs = new Set(followedBrands.map((b) => b.slug));
-  const feedProducts = products.filter((p) => p.brandSlug && followedSlugs.has(p.brandSlug));
 
   const displayName =
     (user.user_metadata?.full_name as string | undefined)?.split(" ")[0] ?? user.email;
@@ -66,17 +62,7 @@ export default async function MeinFeedPage() {
       )}
 
       <h2 className="mt-10 text-lg font-bold text-foreground">Neu von deinen Marken</h2>
-      {feedProducts.length === 0 ? (
-        <p className="mt-4 text-sm text-muted">
-          Sobald du Marken folgst, tauchen hier ihre neuesten Preise auf.
-        </p>
-      ) : (
-        <div className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {feedProducts.map((p) => (
-            <PriceCard key={p.slug} product={p} />
-          ))}
-        </div>
-      )}
+      <BrandDeals brandSlugs={followedBrands.map((b) => b.slug)} />
     </div>
   );
 }

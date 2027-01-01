@@ -1,12 +1,16 @@
+"use client";
+
 import Link from "next/link";
-import { products, categoryIntros, categoryLabels, type ProductCategory } from "@/lib/products";
+import { categoryIntros, categoryLabels, type ProductCategory } from "@/lib/products";
+import { useCatalog } from "@/lib/catalog-context";
 import { blogPosts, postCategoryLabel } from "@/lib/blog";
 import PriceCard from "@/components/PriceCard";
 
 const categories: ProductCategory[] = ["streetwear", "duefte"];
 
 export default function HomePage() {
-  const deals = products.filter((p) => p.wasPrice && p.wasPrice > p.price).slice(0, 4);
+  const { deals: allDeals } = useCatalog();
+  const deals = allDeals.slice(0, 4);
   const posts = blogPosts.slice(0, 3);
 
   return (
@@ -49,12 +53,16 @@ export default function HomePage() {
         <section className="px-4 pt-14 md:px-16 md:pt-16">
           <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
             {categories.map((category) => (
-              <div key={category} className="border border-line bg-surface p-6 md:p-8">
+              <Link
+                key={category}
+                href={`/feed?category=${category}`}
+                className="border border-line bg-surface p-6 hover:border-foreground md:p-8"
+              >
                 <h2 className="font-serif text-3xl font-medium tracking-tight text-foreground">
                   {categoryLabels[category]}
                 </h2>
                 <p className="mt-2 text-[15px] text-muted">{categoryIntros[category]}</p>
-              </div>
+              </Link>
             ))}
           </div>
         </section>

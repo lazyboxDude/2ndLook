@@ -42,9 +42,9 @@ Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und stabilen 
 
 ## 3. Cookies und lokaler Speicher
 
-Wir verwenden technisch notwendige Cookies und Einträge im lokalen Speicher deines Browsers (u. a. für Login-Sitzung, Watchlist und deine Cookie-Auswahl). Cookies für Affiliate-Tracking setzen wir nur, wenn du im Cookie-Banner einwilligst.
+Wir verwenden technisch notwendige Cookies und Einträge im lokalen Speicher deines Browsers (u. a. für Login-Sitzung und Watchlist). Tracking- oder Werbe-Cookies setzen wir nicht.
 
-Details zu Namen, Zweck und Dauer findest du in unserer Cookie-Richtlinie (/cookies). Deine Auswahl kannst du jederzeit über „Cookie-Einstellungen“ im Footer ändern oder widerrufen.
+Details zu Namen, Zweck und Dauer findest du in unserer Cookie-Richtlinie (/cookies).
 
 ## 4. Nutzerkonto
 
@@ -58,15 +58,13 @@ Ohne Konto wird deine Watchlist nur lokal in deinem Browser gespeichert (Eintrag
 
 Mit Konto speichern wir die beobachteten Artikel und Zielpreise in Supabase, um dich benachrichtigen zu können. Benachrichtigungen per E-Mail versenden wir nur, wenn du diese aktiv eingerichtet und die Anmeldung bestätigt hast (Double-Opt-in). Du kannst Alerts jederzeit selbst löschen oder abbestellen.
 
-## 6. Affiliate-Links und Partnerprogramme (Awin)
+## 6. Links zu Händlern
 
-Diese Website enthält Affiliate-Links zu Partnerhändlern, u. a. über das Netzwerk Awin (AWIN AG, Berlin). Beim Klick auf einen solchen Link kann ein Tracking-Cookie gesetzt werden, das dem Partnernetzwerk mitteilt, dass die Weiterleitung von 2ndLook stammt und ob ein Kauf zustande kam.
-
-Dieses Tracking erfolgt ausschliesslich nach deiner Einwilligung im Cookie-Banner. Ohne Einwilligung werden Links ohne Tracking-Cookie geöffnet, die Provision kann dann ggf. nicht zugeordnet werden.
+Wir verlinken auf die Websites von Händlern. Derzeit nehmen wir an keinem Partnerprogramm teil und setzen kein Affiliate-Tracking ein. Beim Klick auf einen Link gelten die Datenschutzbestimmungen des jeweiligen Händlers.
 
 ## 7. Bekanntgabe ins Ausland
 
-Wir nutzen Dienstleister (Supabase, Cloudflare, Awin), die Daten auch ausserhalb der Schweiz bearbeiten können, u. a. in der EU und in den USA. Wo kein angemessener Datenschutz besteht, stellen wir ihn durch geeignete Garantien sicher (z. B. Standardvertragsklauseln oder Zertifizierung unter dem Swiss-US Data Privacy Framework).
+Wir nutzen Dienstleister (Supabase, Cloudflare), die Daten auch ausserhalb der Schweiz bearbeiten können, u. a. in der EU und in den USA. Wo kein angemessener Datenschutz besteht, stellen wir ihn durch geeignete Garantien sicher (z. B. Standardvertragsklauseln oder Zertifizierung unter dem Swiss-US Data Privacy Framework).
 
 ## 8. Aufbewahrung
 
@@ -96,15 +94,9 @@ sb-…-auth-token — Login-Sitzung (Supabase). Dauer: Sitzung bzw. bis zum Logo
 
 2ndlook.watchlist (lokaler Speicher) — merkt sich deine Watchlist ohne Konto. Dauer: bis du ihn löschst.
 
-2ndlook.consent (lokaler Speicher) — speichert deine Cookie-Auswahl. Dauer: [12 Monate].
+## Cookies löschen
 
-## Affiliate-Tracking (nur mit Einwilligung)
-
-Awin-Tracking-Cookie — ordnet einen Kauf bei einem Partnerhändler 2ndLook zu. Anbieter: AWIN AG. Dauer: [gemäss Awin, z. B. 30 Tage]. Wird erst gesetzt, wenn du „Alle akzeptieren“ wählst.
-
-## Einwilligung ändern oder widerrufen
-
-Über „Cookie-Einstellungen“ im Footer kannst du deine Auswahl jederzeit ändern. Bereits gesetzte Cookies kannst du zusätzlich in den Einstellungen deines Browsers löschen.
+Gesetzte Cookies kannst du jederzeit in den Einstellungen deines Browsers löschen.
 
 Weitere Informationen zur Bearbeitung von Personendaten findest du in der Datenschutzerklärung.
 

@@ -49,10 +49,10 @@ function PostHeader({
 }
 
 export function ProductPost({ product, sponsored = false }: { product: Product; sponsored?: boolean }) {
-  const author = product.retailer ?? "2ndLook";
+  const author = product.brand;
   const meta = [
     sponsored ? "Gesponsert" : categoryLabels[product.category],
-    product.lastChecked && `Zuletzt geprüft ${product.lastChecked}`,
+    `Geprüft ${product.lastChecked}`,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -99,7 +99,7 @@ export function ProductPost({ product, sponsored = false }: { product: Product; 
           <p className="text-sm leading-relaxed text-muted">{product.description ?? product.spec}</p>
         )}
         {product.status === "bald" && <StatusTag status={product.status} />}
-        <DdpNote />
+        <DdpNote incoterm={product.incoterm} />
       </div>
       <div className="flex items-center justify-end gap-3 px-4 pb-4 pt-2 md:px-5">
         <WatchlistButton slug={product.slug} />
@@ -107,7 +107,7 @@ export function ProductPost({ product, sponsored = false }: { product: Product; 
           href={`/produkt/${product.slug}`}
           className="flex h-11 items-center rounded-sm bg-primary px-5 text-sm font-semibold text-bg"
         >
-          Zum Händler
+          Zum Deal
         </Link>
       </div>
     </article>

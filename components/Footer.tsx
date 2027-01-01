@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { CookieSettingsButton } from "@/components/CookieConsent";
 
 const columns = [
   {
@@ -68,7 +67,6 @@ export default function Footer() {
                 {link.label}
               </Link>
             ))}
-            <CookieSettingsButton className="text-xs text-muted-light hover:text-bg" />
           </div>
         </div>
       </div>

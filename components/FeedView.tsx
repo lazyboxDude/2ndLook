@@ -3,23 +3,16 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import {
-  products,
   categoryIntros,
   categoryLabels,
   isProductCategory,
   type Product,
-  type ProductStatus,
 } from "@/lib/products";
+import { catalogMessages, useCatalog } from "@/lib/catalog-context";
 import { blogPosts, postCategoryLabel } from "@/lib/blog";
 import PriceCard from "@/components/PriceCard";
 import FilterPills, { buildHref, type FeedParams } from "@/components/FilterPills";
 import { JournalPost, ProductPost } from "@/components/FeedPost";
-
-const statuses: { label: string; value: ProductStatus }[] = [
-  { label: "Preis gefallen", value: "gefallen" },
-  { label: "Bald verfügbar", value: "bald" },
-  { label: "Vergriffen", value: "vergriffen" },
-];
 
 const sortOptions = [
   { label: "Empfohlen", value: undefined },
@@ -43,7 +36,7 @@ export default function FeedView() {
     category: first(raw.get("category")),
     q: first(raw.get("q")),
     status: first(raw.get("status")),
-    sale: first(raw.get("sale")),
+    ddp: first(raw.get("ddp")),
     sort: first(raw.get("sort")),
     tab: first(raw.get("tab")),
   };
@@ -64,13 +57,14 @@ function CategoryView({
   params: FeedParams;
   category: Product["category"] | undefined;
 }) {
+  const { state, deals } = useCatalog();
   const q = params.q?.toLowerCase();
-  let list: Product[] = products.filter(
+  let list: Product[] = deals.filter(
     (p) =>
       (!category || p.category === category) &&
-      (!q || p.name.toLowerCase().includes(q) || p.retailer?.toLowerCase().includes(q)) &&
+      (!q || `${p.brand} ${p.name}`.toLowerCase().includes(q) || p.retailer?.toLowerCase().includes(q)) &&
       (!params.status || p.status === params.status) &&
-      (!params.sale || p.wasPrice),
+      (!params.ddp || p.incoterm === "DDP"),
   );
   if (params.sort === "price-asc") list = [...list].sort((a, b) => a.price - b.price);
   if (params.sort === "price-desc") list = [...list].sort((a, b) => b.price - a.price);
@@ -93,7 +87,7 @@ function CategoryView({
           {category && <p className="max-w-[560px] text-[15px] text-muted">{categoryIntros[category]}</p>}
         </div>
         <p className="font-serif text-xl text-foreground md:text-right md:text-2xl">
-          {list.length} {list.length === 1 ? "Preis" : "Preise"}
+          {list.length} {list.length === 1 ? "Deal" : "Deals"}
         </p>
       </div>
 
@@ -102,12 +96,16 @@ function CategoryView({
           base={base}
           params={params}
           options={[
-            { label: "Sale", patch: { sale: params.sale ? undefined : "1" }, active: Boolean(params.sale) },
-            ...statuses.map((s) => ({
-              label: s.label,
-              patch: { status: params.status === s.value ? undefined : s.value },
-              active: params.status === s.value,
-            })),
+            {
+              label: "Preis gefallen",
+              patch: { status: params.status === "gefallen" ? undefined : "gefallen" },
+              active: params.status === "gefallen",
+            },
+            {
+              label: "Inkl. Zoll & MwSt.",
+              patch: { ddp: params.ddp ? undefined : "1" },
+              active: Boolean(params.ddp),
+            },
           ]}
         />
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
@@ -130,9 +128,9 @@ function CategoryView({
       </div>
 
       {list.length === 0 ? (
-        <p className="mt-10 text-sm text-muted">{products.length === 0
-            ? "Erste Deals folgen bald."
-            : "Keine Preise gefunden. Passe die Filter an oder suche etwas anderes."}</p>
+        <p className="mt-10 text-sm text-muted">{deals.length === 0
+            ? catalogMessages[state]
+            : "Keine Deals gefunden. Passe die Filter an oder suche etwas anderes."}</p>
       ) : (
         <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-5">
           {list.map((p) => (
@@ -145,7 +143,8 @@ function CategoryView({
 }
 
 function StreamView({ tab }: { tab: string | undefined }) {
-  const productPosts = [...products]
+  const { state, deals } = useCatalog();
+  const productPosts = [...deals]
     .filter((p) => tab !== "preisfall" || p.status === "gefallen")
     .sort((a, b) => Number(b.status === "gefallen") - Number(a.status === "gefallen"));
   const journalPosts = blogPosts;
@@ -198,7 +197,7 @@ function StreamView({ tab }: { tab: string | undefined }) {
           {items.length === 0 && (
             <div className="border border-line bg-surface p-6">
               <h1 className="font-serif text-2xl font-medium tracking-tight text-foreground">
-                {tab === "journal" ? "Erste Artikel folgen bald" : "Erste Deals folgen bald"}
+                {tab === "journal" ? "Erste Artikel folgen bald." : catalogMessages[state]}
               </h1>
               <p className="mt-2 text-sm text-muted">Hier erscheint nur, was wir selbst geprüft haben.</p>
             </div>

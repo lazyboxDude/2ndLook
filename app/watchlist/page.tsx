@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { products } from "@/lib/products";
+import { catalogMessages, useCatalog } from "@/lib/catalog-context";
 import PriceCard from "@/components/PriceCard";
 import { useWatchlist } from "@/lib/watchlist-context";
 
 export default function WatchlistPage() {
   const { isWatched } = useWatchlist();
+  const { state, products } = useCatalog();
   const items = products.filter((p) => isWatched(p.slug));
   const drops = items.filter((p) => p.status === "gefallen").length;
 
@@ -34,6 +35,8 @@ export default function WatchlistPage() {
             <PriceCard key={p.slug} product={p} />
           ))}
         </div>
+      ) : state !== "ready" ? (
+        <p className="mt-8 text-sm text-muted">{catalogMessages[state]}</p>
       ) : (
         <p className="mt-8 text-sm text-muted">
           Noch nichts auf der Watchlist. Merke dir Preise aus dem{" "}
