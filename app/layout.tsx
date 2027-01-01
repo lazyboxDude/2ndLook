@@ -7,6 +7,7 @@ import { WatchlistProvider } from "@/lib/watchlist-context";
 import { AuthProvider } from "@/lib/auth-context";
 import { ConsentProvider } from "@/lib/consent-context";
 import CookieConsent from "@/components/CookieConsent";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const firaSans = Fira_Sans({
@@ -28,6 +29,7 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "2ndLook",
   description: "Preise für Streetwear, Sneaker und Nischendüfte im Blick.",
 };
