@@ -1,7 +1,7 @@
 export type BlogCategory = "streetwear" | "sneaker" | "duefte" | "ratgeber" | "markt";
 
-/** Plain paragraph, section heading, or the "für wen / Preis" box of a product section. */
-export type BlogBlock = string | { heading: string } | { forWhom: string; price: string };
+/** Plain paragraph, section heading, image, or the "für wen / Preis" box of a product section. */
+export type BlogBlock = string | { heading: string } | { image: string; alt: string } | { forWhom: string; price: string };
 
 export type BlogPost = {
   slug: string;
@@ -13,6 +13,10 @@ export type BlogPost = {
   readMinutes?: number;
   content: BlogBlock[];
   pullQuote?: string;
+  /** Cover (19:9) and its 3:2 thumbnail for overviews. Without it a plain placeholder appears. */
+  cover?: { image: string; thumbnail: string; alt: string; credit?: string };
+  /** 1200x630 PNG for link previews (social networks do not render SVG). */
+  shareImage?: string;
   /** ISO date for search engines. Set it once a post is finished: it adds the post to the sitemap. */
   publishedIso?: string;
   /** Search result title, where the headline itself has no search terms. Falls back to the title. */
@@ -32,6 +36,13 @@ export const blogPosts: BlogPost[] = [
     title: "Framed for 2027",
     seoTitle: "Nischenbrillen 2027: Factory900, Kuboraum & Co.",
     publishedIso: "2027-01-01",
+    cover: {
+      image: "/journal/framed-for-2027/titel.svg",
+      thumbnail: "/journal/framed-for-2027/uebersicht.svg",
+      alt: "Illustration von vier Brillen: facettiert, kantig, rund und schmal",
+      credit: "Illustrationen: 2ndLook. Frei gezeichnet, keine Abbildungen konkreter Modelle.",
+    },
+    shareImage: "/journal/framed-for-2027/og.png",
     excerpt:
       "Nischenbrillen, die kaum jemand kennt: Factory900, Kuboraum, VAVA und Götti. Für wen sie passen und was sie in der Schweiz kosten.",
     metaDescription:
@@ -44,6 +55,10 @@ export const blogPosts: BlogPost[] = [
       "Die meisten Brillen wollen nicht auffallen. Sie sitzen da, korrigieren die Dioptrien und halten sich aus allem raus. Dabei trägst du kein anderes Teil so oft mitten im Gesicht. Bei Jacken diskutieren wir über Nähte und Webstühle, bei Brillen nehmen wir, was beim Optiker gerade auf Augenhöhe hängt.",
       "Es geht auch anders. Hier sind vier Marken, die Brillen von Grund auf selbst denken. Eine davon kommt vom Zürichsee.",
       { heading: "Factory900: Acetat als Skulptur" },
+      {
+        image: "/journal/framed-for-2027/factory900.svg",
+        alt: "Illustration einer dicken, facettierten schwarzen Brille mit pinken Kanten",
+      },
       "Factory900 ist die Hausmarke von Aoyama Optical, einem Familienbetrieb aus der japanischen Brillenregion Fukui. Yoshinori Aoyama hat sie um das Jahr 2000 gestartet. Die 900 im Namen ist nach gängiger Erklärung die Nummer, die der Staat der Fabrik zugeteilt hat. Andere hätten sich einen klingenden Fantasienamen ausgedacht.",
       "Das Besondere ist die Form. Statt flacher Fronten baut Factory900 tief abgeschrägte, geschichtete und gewölbte Fassungen und nutzt dafür eigene Werkzeuge. Manche Modelle sehen aus wie aus einem Science-Fiction-Film, andere gehen problemlos ins Büro.",
       {
@@ -51,12 +66,20 @@ export const blogPosts: BlogPost[] = [
         price: "CHF 542 für die geometrische Fassung in Schwarz mit Pink bei Farfetch, Importabgaben inklusive, ohne Korrekturgläser. [LINK]",
       },
       { heading: "Kuboraum: Masken aus Berlin" },
+      {
+        image: "/journal/framed-for-2027/kuboraum.svg",
+        alt: "Illustration einer massiven, kantigen schwarzen Maskenbrille",
+      },
       "Kuboraum spricht nicht von Brillen, sondern von Masken. Das klingt nach Kunsthochschule, passt aber: Die Fassungen sind kräftig, kantig und verändern ein Gesicht tatsächlich. Gegründet haben die Marke der Designer Livio Graziottin und der Anthropologe Sergio Eusebi. Entworfen wird in Berlin, von Hand gefertigt in Italien.",
       {
         forWhom: "für alle, die viel Schwarz tragen und der Brille den Rest überlassen. Wer es ruhiger mag, probiert zuerst ein schlichtes Modell. Am besten im Laden, denn so viel Volumen lässt sich am Bildschirm schlecht einschätzen.",
         price: "CHF 437 für die P2 in Schwarz matt, CHF 568 für die P29 in Blau, beide bei Platzhirsch Optik in St. Gallen. [LINK]",
       },
       { heading: "VAVA: Drumcomputer fürs Gesicht" },
+      {
+        image: "/journal/framed-for-2027/vava.svg",
+        alt: "Illustration einer runden hellgrauen Brille über den Tasten eines Drumcomputers",
+      },
       "Pedro da Silva ist Portugiese und gelernter Textilingenieur. 2013 zog er von Mailand nach Berlin, ein Jahr später war VAVA da. Als Einfluss nennt er das Design der 80er, vor allem die eckige, einfache Ästhetik früher Computer und Drumcomputer. Mit der Detroiter Techno-Grösse Juan Atkins gab es sogar eine Zusammenarbeit.",
       "Das Ergebnis ist streng, grafisch und frei von Deko. Das Modell WL0039 wird in Italien von Hand gefertigt, laut Händler aus recycelbarem Bio-Acetat.",
       {
@@ -64,6 +87,10 @@ export const blogPosts: BlogPost[] = [
         price: "CHF 535 für die WL0039 in mattem Hellgrau bei Swalp. [LINK]",
       },
       { heading: "Götti: leise, leicht, aus Wädenswil" },
+      {
+        image: "/journal/framed-for-2027/goetti.svg",
+        alt: "Illustration einer schmalen braunen Brille vor feinen Druckschichten",
+      },
       "Götti ist hierzulande kein Geheimtipp mehr, gehört aber trotzdem auf diese Liste. Am Hauptsitz in Wädenswil entstehen unter anderem die Fassungen der Linie Dimension, und zwar im 3D-Drucker: Feines Pulver wird Schicht für Schicht zur Brille. Die zweite Linie, Perspective, ist randlos und kommt ohne Schrauben aus.",
       "Wenn dir das Modell Reyes bekannt vorkommt: Nati-Trainer Murat Yakin trägt es.",
       {

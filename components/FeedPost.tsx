@@ -1,3 +1,4 @@
+import PostCover from "@/components/PostCover";
 import Link from "next/link";
 import { categoryLabels, formatChf, type Product } from "@/lib/products";
 import { postCategoryLabel, type BlogPost } from "@/lib/blog";
@@ -124,7 +125,7 @@ export function JournalPost({ post }: { post: BlogPost }) {
         aria-label={post.title}
         className="relative block aspect-[16/9] w-full bg-surface-hero"
       >
-        <div className="absolute inset-[16%] bg-placeholder" />
+        {post.cover ? <PostCover post={post} /> : <div className="absolute inset-[16%] bg-placeholder" />}
         <span className="absolute left-4 top-4 bg-foreground px-2 py-1 font-mono text-xs font-medium text-surface">
           JOURNAL
         </span>

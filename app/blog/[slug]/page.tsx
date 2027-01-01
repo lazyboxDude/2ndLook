@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts, getBlogPostBySlug, postCategoryLabel } from "@/lib/blog";
@@ -23,7 +24,9 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
       description,
       url,
       publishedTime: post.publishedIso,
+      images: post.shareImage && [{ url: post.shareImage, width: 1200, height: 630, alt: post.cover?.alt }],
     },
+    twitter: { card: post.shareImage ? "summary_large_image" : "summary" },
   };
 }
 
@@ -38,6 +41,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
     headline: post.title,
     alternativeHeadline: post.seoTitle,
     description: post.metaDescription ?? post.excerpt,
+    image: post.shareImage && `${siteUrl}${post.shareImage}`,
     datePublished: post.publishedIso,
     inLanguage: "de-CH",
     mainEntityOfPage: `${siteUrl}/blog/${post.slug}`,
@@ -69,7 +73,14 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
         </p>
       )}
 
-      <div className="mt-8 aspect-[19/9] w-full bg-placeholder" />
+      {post.cover ? (
+        <figure className="mt-8">
+          <Image src={post.cover.image} alt={post.cover.alt} width={1900} height={900} unoptimized priority className="h-auto w-full" />
+          {post.cover.credit && <figcaption className="mt-2 text-xs text-muted">{post.cover.credit}</figcaption>}
+        </figure>
+      ) : (
+        <div className="mt-8 aspect-[19/9] w-full bg-placeholder" />
+      )}
 
       <div className="mt-8 flex flex-col gap-5">
         {post.content.map((block, i) => {
@@ -86,6 +97,9 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                 {block.heading}
               </h2>
             );
+          }
+          if ("image" in block) {
+            return <Image key={i} src={block.image} alt={block.alt} width={1900} height={900} unoptimized className="h-auto w-full" />;
           }
           return (
             <div key={i} className="flex flex-col gap-2 border-l-2 border-line pl-4 text-[15px] leading-relaxed text-muted">

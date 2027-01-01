@@ -1,5 +1,6 @@
 "use client";
 
+import PostCover from "@/components/PostCover";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { blogPosts, postCategoryLabel } from "@/lib/blog";
@@ -25,7 +26,7 @@ export default function BlogList() {
       <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 md:grid-cols-3">
         {posts.map((post) => (
           <Link key={post.slug} href={`/blog/${post.slug}`} className="flex flex-col gap-3">
-            <div className="aspect-[8/5] w-full bg-placeholder" />
+            <div className="relative aspect-[8/5] w-full overflow-hidden"><PostCover post={post} /></div>
             <span className="text-xs font-bold uppercase text-muted-light">
               {postCategoryLabel(post)} · {post.publishedAt}
               {post.readMinutes ? ` · ${post.readMinutes} Min` : ""}

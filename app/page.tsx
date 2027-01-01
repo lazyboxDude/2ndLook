@@ -1,3 +1,4 @@
+import PostCover from "@/components/PostCover";
 import Link from "next/link";
 import { products, categoryLabels } from "@/lib/products";
 import { getBlogPostBySlug, postCategoryLabel } from "@/lib/blog";
@@ -6,9 +7,9 @@ import PriceCard from "@/components/PriceCard";
 const heroPostSlug = "die-besten-streetwear-marken-2026";
 const dealSlugs = ["nightwalker-hoodie", "voltage-jacket", "ambre-nomade", "ghost-cargo-pants"];
 const journalSlugs = [
+  "framed-for-2027",
   "restock-kalender-diese-drops-lohnen-sich",
   "so-liest-du-einen-preisverlauf-richtig",
-  "herbst-ausblick-preise-im-vergleich",
 ];
 
 export default function HomePage() {
@@ -76,7 +77,7 @@ export default function HomePage() {
           <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
             {journalPosts.map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}`} className="flex flex-col gap-3">
-                <div className="aspect-[3/2] w-full bg-placeholder" />
+                <div className="relative aspect-[3/2] w-full overflow-hidden"><PostCover post={post} /></div>
                 <span className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
                   {postCategoryLabel(post)} · Journal
                 </span>
