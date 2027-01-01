@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 import { blogPosts } from "@/lib/blog";
 import { siteUrl } from "@/lib/site";
 
-// Only finished journal posts (those with publishedIso) are submitted. The older
-// posts are still outlines; the feed and product pages require a login.
+// Only finished journal posts (those with publishedIso) are submitted. The feed
+// and product pages require a login.
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: siteUrl },

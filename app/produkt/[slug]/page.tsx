@@ -63,25 +63,31 @@ export default async function ProductPage({ params }: PageProps<"/produkt/[slug]
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <button className="flex h-12 min-w-[220px] items-center justify-center rounded-sm bg-primary px-6 text-sm font-semibold text-bg">
-              Zum Händler
-            </button>
+            {product.url && (
+              <a
+                href={product.url}
+                target="_blank"
+                rel="noopener"
+                className="flex h-12 min-w-[220px] items-center justify-center rounded-sm bg-primary px-6 text-sm font-semibold text-bg"
+              >
+                Zum Händler
+              </a>
+            )}
             <WatchlistButton slug={product.slug} />
-            <span className="text-xs text-muted">Affiliate-Link über Awin</span>
           </div>
 
           <PriceAlertWidget />
         </div>
       </div>
 
-      <section className="mt-14 pb-16">
+      {related.length > 0 && <section className="mt-14 pb-16">
         <h2 className="font-serif text-3xl font-medium tracking-tight text-foreground">Ähnliche Preise</h2>
         <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-5">
           {related.map((p) => (
             <PriceCard key={p.slug} product={p} />
           ))}
         </div>
-      </section>
+      </section>}
     </div>
   );
 }

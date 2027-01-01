@@ -2,7 +2,7 @@
 
 ## Anbieter:in
 
-[Vorname Nachname], Schweiz
+Micael Gomes Fernandes, Schweiz
 
 ## Kontakt
 
@@ -12,7 +12,7 @@ E-Mail: [E-Mail-Adresse]
 
 ## Inhaltlich verantwortlich
 
-[Vorname Nachname]
+Micael Gomes Fernandes
 
 ## Streitbeilegung
 
@@ -30,7 +30,7 @@ Für die Inhalte externer Händlerseiten, auf die über Affiliate-Links verwiese
 
 ## 1. Verantwortliche Stelle
 
-Verantwortlich für die Datenbearbeitung auf dieser Website ist [Vorname Nachname], Schweiz, [E-Mail-Adresse].
+Verantwortlich für die Datenbearbeitung auf dieser Website ist Micael Gomes Fernandes, Schweiz, [E-Mail-Adresse].
 
 Wir bearbeiten Personendaten nach dem schweizerischen Datenschutzgesetz (DSG). Soweit sich unser Angebot auch an Personen in der EU/im EWR richtet, beachten wir zusätzlich die DSGVO.
 
@@ -114,7 +114,7 @@ Weitere Informationen zur Bearbeitung von Personendaten findest du in der Datens
 
 ## 1. Geltungsbereich
 
-Diese AGB gelten für die Nutzung der Plattform 2ndLook durch registrierte und nicht registrierte Nutzerinnen und Nutzer. Anbieter:in ist [Vorname Nachname], Schweiz.
+Diese AGB gelten für die Nutzung der Plattform 2ndLook durch registrierte und nicht registrierte Nutzerinnen und Nutzer. Anbieter:in ist Micael Gomes Fernandes, Schweiz.
 
 ## 2. Leistungsbeschreibung
 

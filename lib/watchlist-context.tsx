@@ -5,15 +5,14 @@ import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/lib/auth-context";
 
 const STORAGE_KEY = "2ndlook.watchlist";
-const DEFAULT_WATCHED = ["nightwalker-hoodie", "voltage-jacket"];
 
 function readLocal(): Set<string> {
-  if (typeof window === "undefined") return new Set(DEFAULT_WATCHED);
+  if (typeof window === "undefined") return new Set();
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? new Set(JSON.parse(stored)) : new Set(DEFAULT_WATCHED);
+    return stored ? new Set(JSON.parse(stored)) : new Set();
   } catch {
-    return new Set(DEFAULT_WATCHED);
+    return new Set();
   }
 }
 

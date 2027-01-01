@@ -130,7 +130,9 @@ function CategoryView({
       </div>
 
       {list.length === 0 ? (
-        <p className="mt-10 text-sm text-muted">Keine Preise gefunden. Passe die Filter an oder suche etwas anderes.</p>
+        <p className="mt-10 text-sm text-muted">{products.length === 0
+            ? "Erste Deals folgen bald."
+            : "Keine Preise gefunden. Passe die Filter an oder suche etwas anderes."}</p>
       ) : (
         <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4 md:gap-x-5">
           {list.map((p) => (
@@ -193,7 +195,14 @@ function StreamView({ tab }: { tab: string | undefined }) {
 
       <div className="mt-8 flex flex-col gap-10 lg:flex-row lg:items-start">
         <div className="flex w-full max-w-[720px] flex-col gap-7">
-          {items.length === 0 && <p className="text-sm text-muted">Noch keine Beiträge in dieser Ansicht.</p>}
+          {items.length === 0 && (
+            <div className="border border-line bg-surface p-6">
+              <h1 className="font-serif text-2xl font-medium tracking-tight text-foreground">
+                {tab === "journal" ? "Erste Artikel folgen bald" : "Erste Deals folgen bald"}
+              </h1>
+              <p className="mt-2 text-sm text-muted">Hier erscheint nur, was wir selbst geprüft haben.</p>
+            </div>
+          )}
           {items.map((item) =>
             item.kind === "product" ? (
               <ProductPost key={`p-${item.product.slug}`} product={item.product} />
@@ -204,7 +213,7 @@ function StreamView({ tab }: { tab: string | undefined }) {
         </div>
 
         <aside className="flex w-full flex-col gap-5 lg:w-[340px] lg:shrink-0">
-          <section className="border border-line bg-surface p-5">
+          {blogPosts.length > 0 && <section className="border border-line bg-surface p-5">
             <h2 className="font-serif text-xl font-bold text-foreground">Neu im Journal</h2>
             <ul className="mt-3 flex flex-col">
               {blogPosts.slice(0, 3).map((post) => (
@@ -222,7 +231,7 @@ function StreamView({ tab }: { tab: string | undefined }) {
             <Link href="/blog" className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-foreground">
               Alle Artikel →
             </Link>
-          </section>
+          </section>}
           <section className="border border-line bg-surface p-5">
             <h2 className="font-serif text-xl font-bold text-foreground">Deine Watchlist</h2>
             <p className="mt-2 text-sm text-muted">Merke dir Preise und behalte sie im Blick.</p>
