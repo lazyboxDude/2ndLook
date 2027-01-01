@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+// Public values only (same as `vars` in wrangler.jsonc). They must be known at
+// build time to end up in the browser bundle; wrangler vars are runtime-only.
+const supabaseUrl =
+  process.env.NEXT_PUBLIC_SUPABASE_URL || "https://tgbrnlqzxbkdbtwttytr.supabase.co";
+const supabaseKey =
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || "sb_publishable_tvHuwf4a3-3Qtpt8fRkhYA_ojfeqoym";
 
 // Next.js inlines hydration scripts, so script-src needs 'unsafe-inline'
 // (a nonce-based CSP would force dynamic rendering on every page).
@@ -26,6 +31,10 @@ const baseHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  env: {
+    NEXT_PUBLIC_SUPABASE_URL: supabaseUrl,
+    NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: supabaseKey,
+  },
   async headers() {
     return [
       // The TinaCMS admin (/admin) needs its own script/connect sources, so it

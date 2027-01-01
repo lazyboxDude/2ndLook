@@ -11,7 +11,8 @@ export default defineConfig({
   branch,
 
   // Get this from tina.io
-  clientId: process.env.NEXT_PUBLIC_TINA_CLIENT_ID,
+  // Public identifier, not a secret. Without it every build fails.
+  clientId: process.env.NEXT_PUBLIC_TINA_CLIENT_ID || "40ea0a21-6da5-45d9-8851-76ed03a1ff31",
   // Get this from tina.io
   token: process.env.TINA_TOKEN,
 
