@@ -6,12 +6,12 @@ export const impressum: LegalPage = {
   sections: [
     {
       h2: "Anbieter:in",
-      body: ["[Vorname Nachname], Schweiz"],
+      body: ["Micael Gomes Fernandes, Schweiz"],
     },
     { h2: "Kontakt", body: ["Telefon: [Telefonnummer]", "E-Mail: [E-Mail-Adresse]"] },
     {
       h2: "Inhaltlich verantwortlich",
-      body: ["[Vorname Nachname]"],
+      body: ["Micael Gomes Fernandes"],
     },
     {
       h2: "Streitbeilegung",
@@ -35,7 +35,7 @@ export const datenschutz: LegalPage = {
     {
       h2: "1. Verantwortliche Stelle",
       body: [
-        "Verantwortlich für die Datenbearbeitung auf dieser Website ist [Vorname Nachname], Schweiz, [E-Mail-Adresse].",
+        "Verantwortlich für die Datenbearbeitung auf dieser Website ist Micael Gomes Fernandes, Schweiz, [E-Mail-Adresse].",
         "Wir bearbeiten Personendaten nach dem schweizerischen Datenschutzgesetz (DSG). Soweit sich unser Angebot auch an Personen in der EU/im EWR richtet, beachten wir zusätzlich die DSGVO.",
       ],
     },
@@ -136,7 +136,7 @@ export const agb: LegalPage = {
     {
       h2: "1. Geltungsbereich",
       body: [
-        "Diese AGB gelten für die Nutzung der Plattform 2ndLook durch registrierte und nicht registrierte Nutzerinnen und Nutzer. Anbieter:in ist [Vorname Nachname], Schweiz.",
+        "Diese AGB gelten für die Nutzung der Plattform 2ndLook durch registrierte und nicht registrierte Nutzerinnen und Nutzer. Anbieter:in ist Micael Gomes Fernandes, Schweiz.",
       ],
     },
     {
