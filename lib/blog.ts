@@ -49,8 +49,6 @@ export const blogPosts: BlogPost[] = [
       "Factory900, Kuboraum, VAVA und Götti: vier Nischenbrillen mit Charakter, für wen sie passen und was sie in der Schweiz kosten. Preise in CHF.",
     publishedAt: "1. Jan 2027",
     readMinutes: 3,
-    disclosure:
-      "Dieser Beitrag enthält Affiliate-Links, markiert mit [LINK]. Kaufst du darüber ein, erhalten wir eine Provision. Für dich bleibt der Preis gleich. Preise: Stand 1. Januar 2027, Änderungen möglich.",
     content: [
       "Die meisten Brillen wollen nicht auffallen. Sie sitzen da, korrigieren die Dioptrien und halten sich aus allem raus. Dabei trägst du kein anderes Teil so oft mitten im Gesicht. Bei Jacken diskutieren wir über Nähte und Webstühle, bei Brillen nehmen wir, was beim Optiker gerade auf Augenhöhe hängt.",
       "Es geht auch anders. Hier sind vier Marken, die Brillen von Grund auf selbst denken. Eine davon kommt vom Zürichsee.",
@@ -63,7 +61,7 @@ export const blogPosts: BlogPost[] = [
       "Das Besondere ist die Form. Statt flacher Fronten baut Factory900 tief abgeschrägte, geschichtete und gewölbte Fassungen und nutzt dafür eigene Werkzeuge. Manche Modelle sehen aus wie aus einem Science-Fiction-Film, andere gehen problemlos ins Büro.",
       {
         forWhom: "für dich, wenn die Brille das lauteste Teil am Outfit sein darf.",
-        price: "CHF 542 für die geometrische Fassung in Schwarz mit Pink bei Farfetch, Importabgaben inklusive, ohne Korrekturgläser. [LINK]",
+        price: "CHF 542 für die geometrische Fassung in Schwarz mit Pink bei Farfetch, Importabgaben inklusive, ohne Korrekturgläser.",
       },
       { heading: "Kuboraum: Masken aus Berlin" },
       {
@@ -73,7 +71,7 @@ export const blogPosts: BlogPost[] = [
       "Kuboraum spricht nicht von Brillen, sondern von Masken. Das klingt nach Kunsthochschule, passt aber: Die Fassungen sind kräftig, kantig und verändern ein Gesicht tatsächlich. Gegründet haben die Marke der Designer Livio Graziottin und der Anthropologe Sergio Eusebi. Entworfen wird in Berlin, von Hand gefertigt in Italien.",
       {
         forWhom: "für alle, die viel Schwarz tragen und der Brille den Rest überlassen. Wer es ruhiger mag, probiert zuerst ein schlichtes Modell. Am besten im Laden, denn so viel Volumen lässt sich am Bildschirm schlecht einschätzen.",
-        price: "CHF 437 für die P2 in Schwarz matt, CHF 568 für die P29 in Blau, beide bei Platzhirsch Optik in St. Gallen. [LINK]",
+        price: "CHF 437 für die P2 in Schwarz matt, CHF 568 für die P29 in Blau, beide bei Platzhirsch Optik in St. Gallen.",
       },
       { heading: "VAVA: Drumcomputer fürs Gesicht" },
       {
@@ -84,7 +82,7 @@ export const blogPosts: BlogPost[] = [
       "Das Ergebnis ist streng, grafisch und frei von Deko. Das Modell WL0039 wird in Italien von Hand gefertigt, laut Händler aus recycelbarem Bio-Acetat.",
       {
         forWhom: "für Leute, die Dieter Rams mögen und samstags trotzdem erst um vier nach Hause kommen.",
-        price: "CHF 535 für die WL0039 in mattem Hellgrau bei Swalp. [LINK]",
+        price: "CHF 535 für die WL0039 in mattem Hellgrau bei Swalp.",
       },
       { heading: "Götti: leise, leicht, aus Wädenswil" },
       {
@@ -95,11 +93,12 @@ export const blogPosts: BlogPost[] = [
       "Wenn dir das Modell Reyes bekannt vorkommt: Nati-Trainer Murat Yakin trägt es.",
       {
         forWhom: "für alle, die gutes Design wollen, ohne darauf angesprochen zu werden. Auch ein guter Einstieg, wenn dir die anderen drei zu viel sind.",
-        price: "CHF 424 statt 471 für die Dimension Reyes bei Trenta Optik in Zürich. [LINK]",
+        price: "CHF 424 statt 471 für die Dimension Reyes bei Trenta Optik in Zürich.",
       },
       { heading: "Und jetzt?" },
       "Wenn ich nur eine empfehlen dürfte: Götti für jeden Tag, Factory900 fürs Herz. Gut, das waren zwei.",
       "Rechne bei allen vieren damit, dass Korrekturgläser separat dazukommen, und frag deinen Optiker vor einer Onlinebestellung, ob er fremde Fassungen verglast. Und lass dir Zeit. Eine Brille trägst du jahrelang, da kommt es auf zwei Wochen nicht an. Bist du noch unsicher, schau auf deiner Watchlist bei 2ndLook vorbei: Dort behältst du Stücke im Blick, statt sie aus einer Laune heraus zu kaufen.",
+      "Preise: Stand 1. Januar 2027, Änderungen möglich.",
     ],
     sources: [
       { label: "Farfetch: Factory900 (Preis)", url: "https://www.farfetch.com/ch/shopping/men/factory900-brille-mit-geometrischem-gestell-item-31020218.aspx?lang=de-DE" },
