@@ -44,7 +44,7 @@ export default function Nav() {
               <input
                 type="search"
                 name="q"
-                placeholder="Suche (z. B. Nightwalker Hoodie)"
+                placeholder="Marke oder Produkt suchen"
                 className="min-w-0 flex-1 bg-transparent text-sm text-foreground placeholder:text-muted focus:outline-none"
               />
             </label>

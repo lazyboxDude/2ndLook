@@ -8,6 +8,8 @@ export type Product = {
   wasPrice?: number;
   status: ProductStatus;
   retailer?: string;
+  /** Link zum Produkt beim Händler */
+  url?: string;
   brandSlug?: string;
   lastChecked?: string;
   spec?: string;
@@ -15,97 +17,8 @@ export type Product = {
   material?: string;
 };
 
-export const products: Product[] = [
-  {
-    slug: "nightwalker-hoodie",
-    name: "Nightwalker Hoodie — Limited Run",
-    category: "streetwear",
-    price: 119,
-    wasPrice: 149,
-    status: "gefallen",
-    retailer: "Overkill Berlin",
-    brandSlug: "overkill-berlin",
-    lastChecked: "Heute, 09:14",
-    material: "480 GSM Fleece, Bio-Baumwolle",
-    description:
-      "Premium Fleece, oversized Fit, reflektierender Print.",
-  },
-  {
-    slug: "voltage-jacket",
-    name: "Voltage Jacket",
-    category: "streetwear",
-    price: 205,
-    wasPrice: 249,
-    status: "bald",
-    retailer: "Nordkap Store",
-    brandSlug: "nordkap-store",
-    lastChecked: "Heute, 09:14",
-  },
-  {
-    slug: "ghost-cargo-pants",
-    name: "Ghost Cargo Pants",
-    category: "streetwear",
-    price: 109,
-    status: "geprueft",
-  },
-  {
-    slug: "static-tee",
-    name: "Static Tee",
-    category: "streetwear",
-    price: 49,
-    status: "geprueft",
-  },
-  {
-    slug: "concrete-cap",
-    name: "Concrete Cap",
-    category: "streetwear",
-    price: 38,
-    status: "geprueft",
-  },
-  {
-    slug: "wool-overshirt",
-    name: "Wool Overshirt, gebraucht",
-    category: "streetwear",
-    price: 85,
-    status: "geprueft",
-  },
-  {
-    slug: "ambre-nomade",
-    name: "Ambre Nomade, 30ml Dekant",
-    category: "duefte",
-    price: 36,
-    wasPrice: 43,
-    status: "gefallen",
-    retailer: "Fragrance Vault",
-    brandSlug: "fragrance-vault",
-    lastChecked: "Heute, 09:14",
-    spec: "Extrait de Parfum · Frankreich",
-  },
-  {
-    slug: "cuir-de-nuit",
-    name: "Cuir de Nuit",
-    category: "duefte",
-    price: 49,
-    status: "geprueft",
-    spec: "Eau de Parfum · Deutschland",
-  },
-  {
-    slug: "santal-grau",
-    name: "Santal Grau",
-    category: "duefte",
-    price: 61,
-    status: "geprueft",
-    spec: "Parfum Concentré · Schweiz",
-  },
-  {
-    slug: "fumee-blanche",
-    name: "Fumée Blanche",
-    category: "duefte",
-    price: 43,
-    status: "geprueft",
-    spec: "Eau de Parfum · Frankreich",
-  },
-];
+// Nur echte, geprüfte Produkte eintragen. Keine Platzhalter: alles hier ist live sichtbar.
+export const products: Product[] = [];
 
 export function getProductBySlug(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
@@ -124,9 +37,9 @@ export const categoryLabels: Record<ProductCategory, string> = {
 
 export const categoryIntros: Record<ProductCategory, string> = {
   streetwear:
-    "Streetwear & Sneaker: Hoodies, Jacken, Hosen und Basics. Preise von Händlern, regelmässig geprüft.",
+    "Slow Streetwear und Conscious Luxury: Hoodies, Jacken, Hosen und Basics.",
   duefte:
-    "Nischendüfte & Dekants im Preisvergleich. Vom kleinen Dekant zum Ausprobieren bis zur Vollgrösse.",
+    "Nischendüfte ausgewählter Häuser.",
 };
 
 export function isProductCategory(value: string | undefined): value is ProductCategory {

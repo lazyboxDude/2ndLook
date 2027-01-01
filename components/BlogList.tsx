@@ -22,6 +22,10 @@ export default function BlogList() {
         Streetwear-Trends, Sneaker-News und Duft-Empfehlungen — kuratiert, bevor du kaufst.
       </p>
 
+      {posts.length === 0 && (
+        <p className="mt-10 text-sm text-muted">Die ersten Artikel sind in Arbeit.</p>
+      )}
+
       <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 md:grid-cols-3">
         {posts.map((post) => (
           <Link key={post.slug} href={`/blog/${post.slug}`} className="flex flex-col gap-3">
