@@ -76,6 +76,7 @@ export const blogPosts: BlogPost[] = [
         forWhom: "für alle, die viel Schwarz tragen und der Brille den Rest überlassen. Wer es ruhiger mag, probiert zuerst ein schlichtes Modell. Am besten im Laden, denn so viel Volumen lässt sich am Bildschirm schlecht einschätzen.",
         price: "CHF 437 für die P2 in Schwarz matt, CHF 568 für die P29 in Blau, beide bei Platzhirsch Optik in St. Gallen.",
       },
+      "Kuboraum kann auch dünn. Viele optische Modelle sind aus Metall, etwa die H-Reihe von der H01 bis zur H62 oder die Z-Reihe. Die H42 hat dabei Gläser von nur 40 Millimetern Breite. H67 und H69 sind aus Titan. Wer lieber bei Acetat bleibt, schaut sich K3 oder J8 an.",
       { heading: "VAVA: Drumcomputer fürs Gesicht" },
       {
         image: "/journal/framed-for-2027/vava.svg",
@@ -112,6 +113,7 @@ export const blogPosts: BlogPost[] = [
       { label: "Hamaya: FAYA-001 (Preis Japan)", url: "https://hamaya.kazelog.jp/hamaya/2026/12/factory900-x-yo-a282.html" },
       { label: "Platzhirsch Optik: Kuboraum P2 (Preis)", url: "https://www.platzhirsch-optik.ch/KUBORAUM-P2-BLACK-MATT/24.0000460" },
       { label: "Platzhirsch Optik: Kuboraum P29 (Preis)", url: "https://www.platzhirsch-optik.ch/KUBORAUM-P29-BLUE/26.0000531" },
+      { label: "Kuboraum: Optical Mask", url: "https://www.kuboraum.com/collections/optical-mask/" },
       { label: "Wikipedia: Kuboraum", url: "https://en.wikipedia.org/wiki/Kuboraum" },
       { label: "Flash Art: Kuboraum", url: "https://flash---art.com/2022/06/kuboraum/" },
       { label: "Swalp: VAVA WL0039 (Preis)", url: "https://swalp.ch/product/lunettes-de-soleil-vava/" },
