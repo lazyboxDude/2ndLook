@@ -64,6 +64,8 @@ export const blogPosts: BlogPost[] = [
         forWhom: "für dich, wenn die Brille das lauteste Teil am Outfit sein darf.",
         price: "CHF 542 für die geometrische Fassung in Schwarz mit Pink bei Farfetch, Importabgaben inklusive, ohne Korrekturgläser.",
       },
+      "Dass es nicht immer Acetat sein muss, zeigt die neue FAYA-001. Sie ist eine Zusammenarbeit mit Yoshinori Aoyamas gleichnamiger Titanmarke: feine Linien, tief ausgeschnittene Ränder und eine flache, eckige Form. Die Skulptur ist noch da, sie hat nur stark abgenommen.",
+      "Sie kommt in Antikgold, Silber, Schwarz matt mit Rosagold und Navy. In Japan kostet sie ¥154'000 inklusive japanischer Steuer (Stand Dezember 2026). Einen Preis in Franken haben wir noch nicht gefunden.",
       { heading: "Kuboraum: Masken aus Berlin" },
       {
         image: "/journal/framed-for-2027/kuboraum.svg",
@@ -106,6 +108,8 @@ export const blogPosts: BlogPost[] = [
       { label: "Sun of Japan: Factory900", url: "https://www.sunofjapan.com/blogs/news/factory900-the-most-radical-eyewear-coming-out-of-japan" },
       { label: "Curated Optics: Factory900", url: "https://curatedoptics.com/the-japanese-brand-that-reinvented-acetate-eyewear/" },
       { label: "The Becos: Factory900", url: "https://en.thebecos.com/collections/factory900" },
+      { label: "Factory900: FAYA-001", url: "https://www.factory900.jp/product/faya-001-2/" },
+      { label: "Hamaya: FAYA-001 (Preis Japan)", url: "https://hamaya.kazelog.jp/hamaya/2026/12/factory900-x-yo-a282.html" },
       { label: "Platzhirsch Optik: Kuboraum P2 (Preis)", url: "https://www.platzhirsch-optik.ch/KUBORAUM-P2-BLACK-MATT/24.0000460" },
       { label: "Platzhirsch Optik: Kuboraum P29 (Preis)", url: "https://www.platzhirsch-optik.ch/KUBORAUM-P29-BLUE/26.0000531" },
       { label: "Wikipedia: Kuboraum", url: "https://en.wikipedia.org/wiki/Kuboraum" },
