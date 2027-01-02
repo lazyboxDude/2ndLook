@@ -49,7 +49,7 @@ export const blogPosts: BlogPost[] = [
     metaDescription:
       "Factory900, Kuboraum, VAVA und Götti: vier Nischenbrillen mit Charakter, für wen sie passen und was sie in der Schweiz kosten. Preise in CHF.",
     publishedAt: "1. Jan 2027",
-    readMinutes: 3,
+    readMinutes: 4,
     content: [
       "Die meisten Brillen wollen nicht auffallen. Sie sitzen da, korrigieren die Dioptrien und halten sich aus allem raus. Dabei trägst du kein anderes Teil so oft mitten im Gesicht. Bei Jacken diskutieren wir über Nähte und Webstühle, bei Brillen nehmen wir, was beim Optiker gerade auf Augenhöhe hängt.",
       "Es geht auch anders. Hier sind vier Marken, die Brillen von Grund auf selbst denken. Eine davon kommt vom Zürichsee.",
