@@ -88,6 +88,7 @@ export const blogPosts: BlogPost[] = [
         forWhom: "für Leute, die Dieter Rams mögen und samstags trotzdem erst um vier nach Hause kommen.",
         price: "CHF 535 für die WL0039 in mattem Hellgrau bei Swalp.",
       },
+      "Wer nicht nur die WL0039 anschauen will: Die WL0008 ist rund, die WL0066 eckig, mit nur 39 Millimeter breiten Gläsern und einem breiten Steg von 30 Millimetern. Beide sind aus Bio-Acetat, haben Scharniere aus Aluminium und werden in Italien von Hand gefertigt. Im Onlineshop von VAVA kosten sie je 580 US-Dollar. Ob für die Schweiz noch Versand und Abgaben dazukommen, haben wir nicht geprüft.",
       { heading: "Götti: leise, leicht, aus Wädenswil" },
       {
         image: "/journal/framed-for-2027/goetti.svg",
@@ -117,6 +118,8 @@ export const blogPosts: BlogPost[] = [
       { label: "Wikipedia: Kuboraum", url: "https://en.wikipedia.org/wiki/Kuboraum" },
       { label: "Flash Art: Kuboraum", url: "https://flash---art.com/2022/06/kuboraum/" },
       { label: "Swalp: VAVA WL0039 (Preis)", url: "https://swalp.ch/product/lunettes-de-soleil-vava/" },
+      { label: "VAVA: WL0008 (Preis)", url: "https://vavaeyewear.com/shop/white-label-optical/wl0008/" },
+      { label: "VAVA: WL0066 (Preis)", url: "https://vavaeyewear.com/shop/white-label-optical/wl0066/" },
       { label: "Eyestylist: VAVA (2014)", url: "https://www.eyestylist.com/2014/07/vava-eyewear-berlin/" },
       { label: "Eyestylist: Pedro da Silva (2022)", url: "https://www.eyestylist.com/2022/12/pedro-da-silva-vavas-founder-looking-ahead/" },
       { label: "The Brvtalist: VAVA", url: "https://thebrvtalist.com/archive/2015/5/21/vava-eyewear" },
