@@ -6,6 +6,7 @@ import Footer from "@/components/Footer";
 import { WatchlistProvider } from "@/lib/watchlist-context";
 import { AuthProvider } from "@/lib/auth-context";
 import { CatalogProvider } from "@/lib/catalog-context";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const firaSans = Fira_Sans({
@@ -27,6 +28,7 @@ const playfairDisplay = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "2ndLook",
   description: "Kuratierte Deals für Slow Streetwear und Nischendüfte, mit Preisen in CHF.",
 };

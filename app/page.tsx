@@ -4,6 +4,7 @@ import Link from "next/link";
 import { categoryIntros, categoryLabels, type ProductCategory } from "@/lib/products";
 import { useCatalog } from "@/lib/catalog-context";
 import { blogPosts, postCategoryLabel } from "@/lib/blog";
+import PostCover from "@/components/PostCover";
 import PriceCard from "@/components/PriceCard";
 
 const categories: ProductCategory[] = ["streetwear", "duefte"];
@@ -82,7 +83,7 @@ export default function HomePage() {
             <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
               {posts.map((post) => (
                 <Link key={post.slug} href={`/blog/${post.slug}`} className="flex flex-col gap-3">
-                  <div className="aspect-[3/2] w-full bg-placeholder" />
+                  <div className="relative aspect-[3/2] w-full overflow-hidden"><PostCover post={post} /></div>
                   <span className="font-mono text-xs font-semibold uppercase tracking-wider text-foreground">
                     {postCategoryLabel(post)} · Journal
                   </span>
