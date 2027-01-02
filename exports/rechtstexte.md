@@ -6,8 +6,6 @@ Micael Gomes Fernandes, Schweiz
 
 ## Kontakt
 
-Telefon: [Telefonnummer]
-
 E-Mail: [E-Mail-Adresse]
 
 ## Inhaltlich verantwortlich

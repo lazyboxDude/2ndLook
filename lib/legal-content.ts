@@ -8,7 +8,7 @@ export const impressum: LegalPage = {
       h2: "Anbieter:in",
       body: ["Micael Gomes Fernandes, Schweiz"],
     },
-    { h2: "Kontakt", body: ["Telefon: [Telefonnummer]", "E-Mail: [E-Mail-Adresse]"] },
+    { h2: "Kontakt", body: ["E-Mail: [E-Mail-Adresse]"] },
     {
       h2: "Inhaltlich verantwortlich",
       body: ["Micael Gomes Fernandes"],
